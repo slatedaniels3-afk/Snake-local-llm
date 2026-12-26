@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake Game</title>
+    <style>
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        #gameCanvas {
+            background-color: #111;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border: 2px solid #444;
+        }
+        #scoreBoard {
+            font-family: sans-serif;
+            color: white;
+            font-size: 20px;
+            margin: 20px;
+            width: 30px;
+            display: flex;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+    <div id="scoreBoard">Score: <span id="score">0</span></div>
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Game Settings
+        const gridSize = 20; // Size of one square block
+        const tileRowCount = 20;
+        const tileColumnCount = 30; // Width/Height
+        const tileSize = gridSize;
+
+        // Snake State
+        let snakeX = 13;
+        let snakeY = 9;
+        const snakeSize = gridSize;
+        let snakeSpeed = 7;
+        let snakeMovingRight = true;
+        let snakeMovingLeft = false;
+        let score = 0;
+
+        // Food State
+        let foodX = 10;
+        let foodY = 12;
+
+        // Main Game Loop
+        function mainGameLoop() {
+            // Check for snake movement
+            if (snakeMovingRight) {
+                snakeX += gridSize;
+            } else if (snakeMovingLeft) {
+                snakeX -= gridSize;
+            }
+
+            // Check for collision with walls
+            if (snakeX < 0) {
+                snakeX = tileRowCount; // Wrap around logic (optional)
+            } else if (snakeX >= tileRowCount) {
+                snakeX = 0;
+            }
+
+            // Check for collision with body
+            if (checkCollisions(snakeX, snakeY)) {
+                gameOver();
+                return;
+            }
+
+            // Clear canvas
+            ctx.fillStyle = '#111';
+            ctx.fillRect(0, 0, tileRowCount, tileColumnCount);
+
+            // Draw snake
+            ctx.fillStyle = '#00ff00'; // Green snake
+            for (let i = 0; i < snakeSize; i++) {
+                for (let j = 0; j < snakeSize; j++) {
+                    for (let i = 0; i < tileRowCount; i++) {
+                        for (let j = 0; j < tileColumnCount; j++) {
+                            if (tileX[i] == snakeX && tileY[j] == snakeY) {
+                                ctx.fillRect(i * gridSize, j * gridSize, gridSize, gridSize);
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Draw food
+            ctx.fillStyle = '#ff0000';
+            ctx.fillRect(foodX * gridSize, foodY * gridSize, gridSize, gridSize);
+
+            // Score
+            score++;
+
+            // Repeat loop
+            setTimeout(mainGameLoop = 50);
+        }
+    </script>
+</body>
+</html>
